@@ -1,5 +1,4 @@
 #!/bin/sh
-# shellcheck disable=SC2034
 
 [ -n "${TMUX_PLUGIN_TEMPLATE_CORE_LOADED:-}" ] && return 0
 TMUX_PLUGIN_TEMPLATE_CORE_LOADED=1

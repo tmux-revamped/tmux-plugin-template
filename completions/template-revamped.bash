@@ -1,5 +1,10 @@
 # shellcheck shell=bash
-# shellcheck disable=SC2207
+
+_template_revamped_reply() {
+  local words
+  words=$(compgen "$@") || :
+  IFS=$'\n' read -r -d '' -a COMPREPLY <<<"${words}" || :
+}
 
 _template_revamped() {
   local cur prev
@@ -7,11 +12,11 @@ _template_revamped() {
   prev="${COMP_WORDS[COMP_CWORD - 1]}"
 
   if [[ "${prev}" == --theme ]]; then
-    COMPREPLY=($(compgen -W "kodougu catppuccin-mocha catppuccin-latte dracula nord gruvbox tokyo-night mono" -- "${cur}"))
+    _template_revamped_reply -W "kodougu catppuccin-mocha catppuccin-latte dracula nord gruvbox tokyo-night mono" -- "${cur}"
     return
   fi
 
-  COMPREPLY=($(compgen -W "doctor version help --theme" -- "${cur}"))
+  _template_revamped_reply -W "doctor version help --theme" -- "${cur}"
 }
 
 complete -F _template_revamped template-revamped
