@@ -34,7 +34,8 @@ rename_names() {
   rename_names_lower=$(printf '%s' "$2" | tr '-' '_')
   rename_names_upper=$(printf '%s' "${rename_names_lower}" | tr '[:lower:]' '[:upper:]')
   rename_names_title=$(printf '%s' "$2" | tr '[:lower:]' '[:upper:]')
-  git -C "$1" ls-files --others | while IFS= read -r rename_names_file; do
+  rename_names_files=$(git -C "$1" ls-files --others) || return
+  printf '%s\n' "${rename_names_files}" | while IFS= read -r rename_names_file; do
     case "${rename_names_file}" in
     FAMILY.md | .github/scripts/set-version.sh) continue ;;
     *) ;;
@@ -57,9 +58,10 @@ reset_version() {
 }
 
 write_readme() {
+  write_readme_family=$(sed -n '/^<!-- family:begin -->$/,/^<!-- family:end -->$/p' "$1/README.md") || return
   {
     printf '# tmux-%s-revamped\n\n' "$3"
-    sed -n '/^<!-- family:begin -->$/,/^<!-- family:end -->$/p' "$1/README.md" | sed 's/\*\*this plugin\*\*, //'
+    printf '%s\n' "${write_readme_family}" | sed 's/\*\*this plugin\*\*, //'
   } >"$2/README.md"
 }
 
