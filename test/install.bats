@@ -69,3 +69,33 @@ complete_words() {
   # Assert
   [[ "${output}" == "nord" ]]
 }
+
+fish_complete() {
+  fish -c "source \$argv[1]; complete -C \$argv[2]" "${ROOT}/completions/template-revamped.fish" "$1"
+}
+
+@test "install - fish completes the commands" {
+  # Arrange
+  local line="template-revamped d"
+
+  # Act
+  run fish_complete "${line}"
+
+  # Assert
+  [[ "${status}" -eq 0 ]]
+  [[ "${output}" == $'doctor\tcheck this machine' ]]
+}
+
+@test "install - fish completes only the themes after --theme, never a file" {
+  # Arrange
+  local line="template-revamped --theme "
+  local described=$'\tcolours of the terminal interface'
+
+  # Act
+  run fish_complete "${line}"
+
+  # Assert
+  [[ "${status}" -eq 0 ]]
+  expected="$(printf "%s${described}\n" catppuccin-latte catppuccin-mocha dracula gruvbox kodougu mono nord tokyo-night)"
+  [[ "${output}" == "${expected}" ]]
+}
