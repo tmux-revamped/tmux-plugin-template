@@ -1,6 +1,6 @@
-<div align="center">
+<h1 align="center">tmux-plugin-template</h1>
 
-# tmux-plugin-template
+<div align="center">
 
 <strong>The starting point for a tmux-revamped plugin: shared library, bats harness and CI.</strong>
 
@@ -46,7 +46,7 @@ This repository is not a plugin you install into tmux. It is the base every `tmu
 ### Prerequisites
 
 | Tool | Version | Used for |
-|:-----|:--------|:---------|
+| :----- | :-------- | :--------- |
 | tmux | 3.2 or later | the family floor every member supports |
 | A POSIX shell | any | `sh`, `dash`, `bash` 3.2 and later, and `zsh` |
 | gum | optional | the menu, tables and colours; without it every command prints plain text |
@@ -73,18 +73,18 @@ template-revamped doctor
 ## Usage
 
 | Command | What it does |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `template-revamped` | On a terminal, a menu: check this machine, or read the help |
 | `template-revamped doctor` | One row per dependency: tmux, gum, the desktop notifier and the core tools |
 | `template-revamped version` | The version, then the tmux version |
 | `template-revamped help` | The help page. `man template-revamped` documents the same commands, options and settings |
 
 | Option | Meaning |
-|:-------|:--------|
+| :------- | :-------- |
 | `--theme NAME` | `kodougu`, `catppuccin-mocha`, `catppuccin-latte`, `dracula`, `nord`, `gruvbox`, `tokyo-night` or `mono`. The default is `kodougu` |
 
 | Environment | Meaning |
-|:------------|:--------|
+| :------------ | :-------- |
 | `TEMPLATE_REVAMPED_THEME` | The theme when `--theme` is not given |
 | `TEMPLATE_REVAMPED_ACCENT` | A colour such as `#CBA6F7` that replaces the theme's accent |
 | `KODOUGU_THEME` | The theme of every kodougu and tmux-revamped tool, when neither of the above is set |
@@ -92,7 +92,7 @@ template-revamped doctor
 | `NO_COLOR` | Turns colour off in every theme |
 
 | tmux option | Meaning |
-|:------------|:--------|
+| :------------ | :-------- |
 | `@revamped_theme` | The theme of every tmux-revamped tool, when nothing else sets one. The default is `kodougu` |
 
 The template binds no key and draws no placeholder.
@@ -135,7 +135,7 @@ revamped_cache_render load 5 read_load
 ```
 
 | Module | What it gives a plugin |
-|:-------|:-----------------------|
+| :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`, `revamped_cache_get`, `revamped_cache_set`, `revamped_cache_age`, `revamped_cache_is_fresh`, `revamped_cache_refresh_if_stale` and `revamped_cache_set_if_stale`, with every value kept in tmux options |
 | [`lib/ticker.sh`](lib/ticker.sh) | `revamped_ticker_start`, `revamped_ticker_run` and `revamped_ticker_interval`, for one background renderer per server |
 | [`lib/publish.sh`](lib/publish.sh) | `revamped_publish_add` and `revamped_publish_commit` for batched option writes, `revamped_publish_escape` to double every `#`, and `revamped_publish_pad` and `revamped_publish_width` for fixed widths |
@@ -154,7 +154,7 @@ Any text that comes from outside the user's config, such as a process name, a ne
 The library reads these options under the prefix a plugin chooses:
 
 | Option | Read by | Meaning |
-|:-------|:--------|:--------|
+| :------- | :-------- | :-------- |
 | `@<prefix>_<key>` | cache | A cached value, with `_ts` for its age and `_lock` while a refresh runs |
 | `@<prefix>_interval` | ticker | `minute`, or seconds between background renders. Anything else falls back to `status-interval`, then 5 |
 | `@<prefix>_ticker_pid` | ticker | The process that owns the background renderer |
@@ -214,12 +214,12 @@ For plugins whose placeholders run often, `revamped_ticker_run` keeps one backgr
 The library and the tool are POSIX `sh`. CI runs every suite on each row below.
 
 | Shell | Status |
-|:------|:-------|
+| :------ | :------- |
 | `dash`, `/bin/sh` on macOS | Supported |
 | `bash` 3.2 and 5.x, the system's `zsh` and Homebrew's | Supported |
 
 | System | Status |
-|:-------|:-------|
+| :------- | :------- |
 | macOS | Tahoe on Apple Silicon and Intel, with the tools it ships, Homebrew's GNU tools and Homebrew's uutils |
 | Linux | Ubuntu 26.04 on x86_64 and arm64, with GNU coreutils, uutils and BusyBox |
 | FreeBSD, OpenBSD, NetBSD | Not covered by CI |
@@ -229,7 +229,7 @@ The library and the tool are POSIX `sh`. CI runs every suite on each row below.
 ## Development
 
 | Command | What it runs |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `make fmt` | shfmt `-i 2` on every script |
 | `make lint` | shfmt, ShellCheck, mandoc, yamllint and actionlint, at zero findings |
 | `make test` | The bats suites under the system `sh` |
@@ -259,7 +259,7 @@ This plugin is one member of the tmux-revamped family. Every member carries the 
 A defect found in one member is hunted across all of them before the fix is called done.
 
 | Member | What it does |
-|---|---|
+| --- | --- |
 | [`tmux-autoreload-revamped`](https://github.com/tmux-revamped/tmux-autoreload-revamped) | Edit your tmux config, save, and watch it reload itself, no key, no command |
 | [`tmux-battery-revamped`](https://github.com/tmux-revamped/tmux-battery-revamped) | Battery status for your tmux status bar, without ever blocking the status render |
 | [`tmux-bluetooth-revamped`](https://github.com/tmux-revamped/tmux-bluetooth-revamped) | Every connected Bluetooth device and its battery in your tmux status bar, without blocking the render |

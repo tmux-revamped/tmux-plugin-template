@@ -1,6 +1,6 @@
-<div align="center">
+<h1 align="center">tmux-plugin-template</h1>
 
-# tmux-plugin-template
+<div align="center">
 
 <strong>tmux-revampedプラグインの出発点です。共有ライブラリ、batsハーネス、CIを含みます。</strong>
 
@@ -46,7 +46,7 @@ stat               ok       /usr/bin/stat, bsd
 ### 前提条件
 
 | ツール | バージョン | 用途 |
-|:-----|:--------|:---------|
+| :----- | :-------- | :--------- |
 | tmux | 3.2以降 | ファミリーの全メンバーが対応する最低バージョン |
 | POSIXシェル | 任意 | `sh`、`dash`、`bash` 3.2以降、`zsh` |
 | gum | 任意 | メニュー、表、色。なくてもすべてのコマンドがプレーンテキストで動きます |
@@ -73,18 +73,18 @@ template-revamped doctor
 ## 使い方
 
 | コマンド | 動作 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `template-revamped` | 端末ではメニューを表示します。このマシンの確認か、ヘルプを選べます |
 | `template-revamped doctor` | 依存するツールごとに1行。tmux、gum、デスクトップ通知、コアツール |
 | `template-revamped version` | バージョンと、tmuxのバージョン |
 | `template-revamped help` | ヘルプページ。`man template-revamped`も同じコマンド、オプション、設定を説明します |
 
 | オプション | 意味 |
-|:-------|:--------|
+| :------- | :-------- |
 | `--theme NAME` | `kodougu`、`catppuccin-mocha`、`catppuccin-latte`、`dracula`、`nord`、`gruvbox`、`tokyo-night`、`mono`のいずれか。既定は`kodougu`です |
 
 | 環境変数 | 意味 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `TEMPLATE_REVAMPED_THEME` | `--theme`がないときのテーマ |
 | `TEMPLATE_REVAMPED_ACCENT` | テーマのアクセントを置き換える色。`#CBA6F7`など |
 | `KODOUGU_THEME` | 上の2つがどちらもないときの、kodouguとtmux-revampedの全ツール共通のテーマ |
@@ -92,7 +92,7 @@ template-revamped doctor
 | `NO_COLOR` | どのテーマでも色をなくします |
 
 | tmuxオプション | 意味 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `@revamped_theme` | ほかに何も指定がないときの、tmux-revampedの全ツール共通のテーマ。既定は`kodougu`です |
 
 テンプレートはキーを割り当てず、プレースホルダーも描画しません。
@@ -135,7 +135,7 @@ revamped_cache_render load 5 read_load
 ```
 
 | モジュール | プラグインが得るもの |
-|:-------|:-----------------------|
+| :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`、`revamped_cache_get`、`revamped_cache_set`、`revamped_cache_age`、`revamped_cache_is_fresh`、`revamped_cache_refresh_if_stale`、`revamped_cache_set_if_stale`。値はすべてtmuxオプションに保持されます |
 | [`lib/ticker.sh`](lib/ticker.sh) | サーバーごとに1つのバックグラウンド描画処理のための`revamped_ticker_start`、`revamped_ticker_run`、`revamped_ticker_interval` |
 | [`lib/publish.sh`](lib/publish.sh) | まとめてオプションを書く`revamped_publish_add`と`revamped_publish_commit`、`#`をすべて二重にする`revamped_publish_escape`、固定幅のための`revamped_publish_pad`と`revamped_publish_width` |
@@ -154,7 +154,7 @@ revamped_cache_render load 5 read_load
 ライブラリは、プラグインが選んだ接頭辞の下にある次のオプションを読みます。
 
 | オプション | 読むモジュール | 意味 |
-|:-------|:--------|:--------|
+| :------- | :-------- | :-------- |
 | `@<prefix>_<key>` | cache | キャッシュした値。経過時間は`_ts`、更新中は`_lock` |
 | `@<prefix>_interval` | ticker | `minute`、またはバックグラウンド描画の間隔の秒数。それ以外は`status-interval`、次に5になります |
 | `@<prefix>_ticker_pid` | ticker | バックグラウンド描画を担当するプロセス |
@@ -214,12 +214,12 @@ graph LR
 ライブラリとツールはPOSIX `sh`です。CIは下の各行ですべてのテストを実行します。
 
 | シェル | 状態 |
-|:------|:-------|
+| :------ | :------- |
 | `dash`、macOSの`/bin/sh` | 対応 |
 | `bash` 3.2と5.x、システムの`zsh`とHomebrewの`zsh` | 対応 |
 
 | システム | 状態 |
-|:-------|:-------|
+| :------- | :------- |
 | macOS | Apple SiliconとIntelのTahoe。付属のツール、HomebrewのGNUツール、Homebrewのuutilsで確認 |
 | Linux | x86_64とarm64のUbuntu 26.04。GNU coreutils、uutils、BusyBoxで確認 |
 | FreeBSD、OpenBSD、NetBSD | CIの対象外 |
@@ -229,7 +229,7 @@ graph LR
 ## 開発
 
 | コマンド | 実行内容 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `make fmt` | すべてのスクリプトにshfmt `-i 2`をかけます |
 | `make lint` | shfmt、ShellCheck、mandoc、yamllint、actionlintを、指摘ゼロで通します |
 | `make test` | システムの`sh`でbatsのテスト |
@@ -259,7 +259,7 @@ macOS では、`brew bundle` を実行すると、これらのターゲットが
 あるメンバーで見つかった不具合は、修正完了とする前に全メンバーで同じ不具合を探します。
 
 | メンバー | 機能 |
-|---|---|
+| --- | --- |
 | [`tmux-autoreload-revamped`](https://github.com/tmux-revamped/tmux-autoreload-revamped) | tmuxの設定を編集して保存するだけで、キーもコマンドも使わずに自動で再読み込みされます |
 | [`tmux-battery-revamped`](https://github.com/tmux-revamped/tmux-battery-revamped) | tmuxのステータスバーに電池の状態を表示し、ステータスの描画を一切止めません |
 | [`tmux-bluetooth-revamped`](https://github.com/tmux-revamped/tmux-bluetooth-revamped) | 接続中のすべてのBluetooth機器とその電池残量をtmuxのステータスバーに表示し、描画を止めません |

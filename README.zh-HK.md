@@ -1,6 +1,6 @@
-<div align="center">
+<h1 align="center">tmux-plugin-template</h1>
 
-# tmux-plugin-template
+<div align="center">
 
 <strong>tmux-revamped 插件的起點：共用程式庫、bats 測試框架和 CI。</strong>
 
@@ -46,7 +46,7 @@ stat               ok       /usr/bin/stat, bsd
 ### 前提條件
 
 | 工具 | 版本 | 用途 |
-|:-----|:--------|:---------|
+| :----- | :-------- | :--------- |
 | tmux | 3.2 或以上 | 所有成員都支援的系列下限 |
 | POSIX shell | 任何 | `sh`、`dash`、`bash` 3.2 或以上版本和 `zsh` |
 | gum | 可選 | 選單、表格和顏色；沒有它時每個指令都輸出純文字 |
@@ -73,18 +73,18 @@ template-revamped doctor
 ## 用法
 
 | 指令 | 作用 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `template-revamped` | 在終端機中顯示選單：檢查這部電腦，或查看說明 |
 | `template-revamped doctor` | 每個依賴項目一行：tmux、gum、桌面通知和核心工具 |
 | `template-revamped version` | 版本，然後是 tmux 的版本 |
 | `template-revamped help` | 說明頁面。`man template-revamped` 說明同樣的指令、選項和設定 |
 
 | 選項 | 意思 |
-|:-------|:--------|
+| :------- | :-------- |
 | `--theme NAME` | `kodougu`、`catppuccin-mocha`、`catppuccin-latte`、`dracula`、`nord`、`gruvbox`、`tokyo-night` 或 `mono`。預設為 `kodougu` |
 
 | 環境變數 | 意思 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `TEMPLATE_REVAMPED_THEME` | 沒有提供 `--theme` 時使用的主題 |
 | `TEMPLATE_REVAMPED_ACCENT` | 取代主題強調色的顏色，例如 `#CBA6F7` |
 | `KODOUGU_THEME` | 以上兩項都沒有設定時，所有 kodougu 和 tmux-revamped 工具共用的主題 |
@@ -92,7 +92,7 @@ template-revamped doctor
 | `NO_COLOR` | 在任何主題下關閉顏色 |
 
 | tmux 選項 | 意思 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `@revamped_theme` | 沒有其他設定時，所有 tmux-revamped 工具共用的主題。預設為 `kodougu` |
 
 範本不綁定任何按鍵，亦不繪製任何佔位符。
@@ -135,7 +135,7 @@ revamped_cache_render load 5 read_load
 ```
 
 | 模組 | 插件得到甚麼 |
-|:-------|:-----------------------|
+| :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`、`revamped_cache_get`、`revamped_cache_set`、`revamped_cache_age`、`revamped_cache_is_fresh`、`revamped_cache_refresh_if_stale` 和 `revamped_cache_set_if_stale`，所有值都存放在 tmux 選項中 |
 | [`lib/ticker.sh`](lib/ticker.sh) | `revamped_ticker_start`、`revamped_ticker_run` 和 `revamped_ticker_interval`，每個伺服器一個背景繪製器 |
 | [`lib/publish.sh`](lib/publish.sh) | 批次寫入選項的 `revamped_publish_add` 和 `revamped_publish_commit`，把每個 `#` 加倍的 `revamped_publish_escape`，以及用於固定寬度的 `revamped_publish_pad` 和 `revamped_publish_width` |
@@ -154,7 +154,7 @@ revamped_cache_render load 5 read_load
 程式庫會讀取插件所選前綴下的以下選項：
 
 | 選項 | 讀取者 | 意思 |
-|:-------|:--------|:--------|
+| :------- | :-------- | :-------- |
 | `@<prefix>_<key>` | cache | 快取的值，`_ts` 記錄其時間，更新進行中時有 `_lock` |
 | `@<prefix>_interval` | ticker | `minute`，或背景繪製之間的秒數。其他值依次退回 `status-interval` 和 5 |
 | `@<prefix>_ticker_pid` | ticker | 負責背景繪製的程序 |
@@ -214,12 +214,12 @@ graph LR
 程式庫和工具都是 POSIX `sh`。CI 在下列每一行上執行全部測試。
 
 | Shell | 狀態 |
-|:------|:-------|
+| :------ | :------- |
 | `dash`、macOS 上的 `/bin/sh` | 支援 |
 | `bash` 3.2 和 5.x、系統內建的 `zsh` 和 Homebrew 的 `zsh` | 支援 |
 
 | 系統 | 狀態 |
-|:-------|:-------|
+| :------- | :------- |
 | macOS | Apple Silicon 和 Intel 上的 Tahoe，使用內建的工具、Homebrew 的 GNU 工具和 Homebrew 的 uutils |
 | Linux | x86_64 和 arm64 上的 Ubuntu 26.04，使用 GNU coreutils、uutils 和 BusyBox |
 | FreeBSD、OpenBSD、NetBSD | 不在 CI 涵蓋範圍內 |
@@ -229,7 +229,7 @@ graph LR
 ## 開發
 
 | 指令 | 執行內容 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `make fmt` | 對每個腳本執行 shfmt `-i 2` |
 | `make lint` | shfmt、ShellCheck、mandoc、yamllint 和 actionlint，零警告 |
 | `make test` | 在系統 `sh` 下執行 bats 測試 |
@@ -259,7 +259,7 @@ graph LR
 在一個成員中發現的缺陷，要在全部成員中排查後才算修正完成。
 
 | 成員 | 功能 |
-|---|---|
+| --- | --- |
 | [`tmux-autoreload-revamped`](https://github.com/tmux-revamped/tmux-autoreload-revamped) | 編輯並儲存 tmux 設定後，它會自動重新載入，毋須按鍵，也毋須指令 |
 | [`tmux-battery-revamped`](https://github.com/tmux-revamped/tmux-battery-revamped) | 在 tmux 狀態列顯示電池狀態，從不阻塞狀態列繪製 |
 | [`tmux-bluetooth-revamped`](https://github.com/tmux-revamped/tmux-bluetooth-revamped) | 在 tmux 狀態列顯示每部已連接的藍牙裝置及其電量，不阻塞繪製 |

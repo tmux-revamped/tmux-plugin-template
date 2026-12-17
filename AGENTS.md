@@ -7,7 +7,7 @@ Guidance for anyone, human or agent, changing tmux-plugin-template. What it is a
 ## Layout
 
 | Path | Holds |
-|:-----|:------|
+| :----- | :------ |
 | [`bin/template-revamped`](bin/template-revamped) | The command-line tool: `help`, `version`, `doctor` and the menu |
 | [`man/template-revamped.1`](man/template-revamped.1) | The man page |
 | [`completions/`](completions) | Completions for bash, zsh and fish |

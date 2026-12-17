@@ -2,13 +2,11 @@
 
 ## [1.3.1](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.3.0...v1.3.1) (2026-11-30)
 
-
 ### Bug Fixes
 
 * meet the family's lint and test rules ([486250c](https://github.com/tmux-revamped/tmux-plugin-template/commit/486250ce92737a63939ba879ff4b9f05c9aff866))
 
-# [1.3.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.2.3...v1.3.0) (2026-11-19)
-
+## [1.3.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.2.3...v1.3.0) (2026-11-19)
 
 ### Bug Fixes
 
@@ -16,13 +14,11 @@
 * read the grep of macOS as bsd in doctor ([4be14e2](https://github.com/tmux-revamped/tmux-plugin-template/commit/4be14e287df06a4e0ebbee32d8dfc192ce6e91d7))
 * stop a recording that hangs ([8ba1edf](https://github.com/tmux-revamped/tmux-plugin-template/commit/8ba1edfbbc6b1000f8ce7e46537574b7b24f464d))
 
-
 ### Features
 
 * add a settings row to the doctor library ([8bf672b](https://github.com/tmux-revamped/tmux-plugin-template/commit/8bf672bfc923cee8654906744dafff7d51150b36))
 
 ## [1.2.3](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.2.2...v1.2.3) (2026-11-18)
-
 
 ### Bug Fixes
 
@@ -30,20 +26,17 @@
 
 ## [1.2.2](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.2.1...v1.2.2) (2026-11-16)
 
-
 ### Bug Fixes
 
 * **screens:** start new panes in the demo shell ([492dfbb](https://github.com/tmux-revamped/tmux-plugin-template/commit/492dfbbe6fcbd644082c9c82e6ffb3a23886f1e8))
 
 ## [1.2.1](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.2.0...v1.2.1) (2026-11-16)
 
-
 ### Bug Fixes
 
 * **new-member:** keep the .PHONY line ([457248d](https://github.com/tmux-revamped/tmux-plugin-template/commit/457248d5b2bfbce6ef0c25f432d938f667286d12))
 
-# [1.2.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.1.0...v1.2.0) (2026-11-16)
-
+## [1.2.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.1.0...v1.2.0) (2026-11-16)
 
 ### Features
 
@@ -52,8 +45,7 @@
 * record every screen inside a real tmux ([0fa4701](https://github.com/tmux-revamped/tmux-plugin-template/commit/0fa4701ac66bd69ea5d0be6e769469d1d29cad5c))
 * scaffold a new member with make new-member ([0680096](https://github.com/tmux-revamped/tmux-plugin-template/commit/0680096c787adf1ebb039538fd1cacf9f270560b))
 
-# [1.1.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.0.0...v1.1.0) (2026-11-16)
-
+## [1.1.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.0.0...v1.1.0) (2026-11-16)
 
 ### Bug Fixes
 
@@ -68,7 +60,6 @@
 * quote the coverage path and share one Makefile ([a7d0dfa](https://github.com/tmux-revamped/tmux-plugin-template/commit/a7d0dfaff4ae58e3b03c61b031b9c6a4fcfb63cc))
 * **test:** start the test server without tmux.conf ([62d5159](https://github.com/tmux-revamped/tmux-plugin-template/commit/62d515946a9a38ca966270c2f8b263db69f053ee))
 
-
 ### Features
 
 * add a shared desktop notifier ([72011c2](https://github.com/tmux-revamped/tmux-plugin-template/commit/72011c2884aa2e35dd32b94f6ffdb7ea0ed8aa81))
@@ -81,16 +72,16 @@
 
 ### Added
 
-- Async, temp-file-free value cache backed by tmux server user-options. The hot
+* Async, temp-file-free value cache backed by tmux server user-options. The hot
   path reads a cached option and returns instantly; a detached worker recomputes
   stale values in the background, so the status render never blocks.
-- Stampede-guarded background refresh with a dead-worker timeout.
-- Platform detection with memoized `uname` and macOS, Linux, and BSD predicates.
-- tmux option get, set, and unset helpers.
-- Opt-in structured logging under `~/.tmux`, off by default.
-- Command availability probe.
-- bats test harness with an in-memory tmux mock for unit tests and a real-socket
+* Stampede-guarded background refresh with a dead-worker timeout.
+* Platform detection with memoized `uname` and macOS, Linux, and BSD predicates.
+* tmux option get, set, and unset helpers.
+* Opt-in structured logging under `~/.tmux`, off by default.
+* Command availability probe.
+* bats test harness with an in-memory tmux mock for unit tests and a real-socket
   harness for integration tests.
-- Makefile targets for `test`, `test-unit`, `coverage`, and `lint`.
-- CI matrix across Ubuntu and macOS, a shellcheck lint job, and a kcov coverage
+* Makefile targets for `test`, `test-unit`, `coverage`, and `lint`.
+* CI matrix across Ubuntu and macOS, a shellcheck lint job, and a kcov coverage
   job that enforces a 95% line-coverage floor.

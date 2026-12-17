@@ -1,6 +1,6 @@
-<div align="center">
+<h1 align="center">tmux-plugin-template</h1>
 
-# tmux-plugin-template
+<div align="center">
 
 <strong>tmux-revamped 插件的起点：共享库、bats 测试框架和 CI。</strong>
 
@@ -46,7 +46,7 @@ stat               ok       /usr/bin/stat, bsd
 ### 前提条件
 
 | 工具 | 版本 | 用途 |
-|:-----|:--------|:---------|
+| :----- | :-------- | :--------- |
 | tmux | 3.2 或更高 | 家族所有成员都支持的最低版本 |
 | POSIX shell | 任意 | `sh`、`dash`、`bash` 3.2 及更高版本、`zsh` |
 | gum | 可选 | 菜单、表格和颜色；没有它时每个命令都输出纯文本 |
@@ -73,18 +73,18 @@ template-revamped doctor
 ## 用法
 
 | 命令 | 作用 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `template-revamped` | 在终端中显示菜单：检查这台机器，或者查看帮助 |
 | `template-revamped doctor` | 每个依赖一行：tmux、gum、桌面通知和核心工具 |
 | `template-revamped version` | 版本号，然后是 tmux 的版本 |
 | `template-revamped help` | 帮助页面。`man template-revamped` 说明同样的命令、选项和设置 |
 
 | 选项 | 含义 |
-|:-------|:--------|
+| :------- | :-------- |
 | `--theme NAME` | `kodougu`、`catppuccin-mocha`、`catppuccin-latte`、`dracula`、`nord`、`gruvbox`、`tokyo-night` 或 `mono`。默认是 `kodougu` |
 
 | 环境变量 | 含义 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `TEMPLATE_REVAMPED_THEME` | 没有给出 `--theme` 时使用的主题 |
 | `TEMPLATE_REVAMPED_ACCENT` | 替换主题强调色的颜色，例如 `#CBA6F7` |
 | `KODOUGU_THEME` | 上面两项都没有设置时，所有 kodougu 和 tmux-revamped 工具共用的主题 |
@@ -92,7 +92,7 @@ template-revamped doctor
 | `NO_COLOR` | 在任何主题下关闭颜色 |
 
 | tmux 选项 | 含义 |
-|:------------|:--------|
+| :------------ | :-------- |
 | `@revamped_theme` | 没有其他设置时，所有 tmux-revamped 工具共用的主题。默认是 `kodougu` |
 
 模板不绑定任何按键，也不绘制任何占位符。
@@ -135,7 +135,7 @@ revamped_cache_render load 5 read_load
 ```
 
 | 模块 | 插件得到什么 |
-|:-------|:-----------------------|
+| :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`、`revamped_cache_get`、`revamped_cache_set`、`revamped_cache_age`、`revamped_cache_is_fresh`、`revamped_cache_refresh_if_stale` 和 `revamped_cache_set_if_stale`，所有值都保存在 tmux 选项中 |
 | [`lib/ticker.sh`](lib/ticker.sh) | `revamped_ticker_start`、`revamped_ticker_run` 和 `revamped_ticker_interval`，每个服务器一个后台渲染进程 |
 | [`lib/publish.sh`](lib/publish.sh) | 批量写选项的 `revamped_publish_add` 和 `revamped_publish_commit`，把每个 `#` 加倍的 `revamped_publish_escape`，以及用于固定宽度的 `revamped_publish_pad` 和 `revamped_publish_width` |
@@ -154,7 +154,7 @@ revamped_cache_render load 5 read_load
 库会读取插件所选前缀下的这些选项：
 
 | 选项 | 读取者 | 含义 |
-|:-------|:--------|:--------|
+| :------- | :-------- | :-------- |
 | `@<prefix>_<key>` | cache | 缓存的值，`_ts` 记录它的时间，刷新进行中时有 `_lock` |
 | `@<prefix>_interval` | ticker | `minute`，或后台渲染之间的秒数。其他值依次退回到 `status-interval` 和 5 |
 | `@<prefix>_ticker_pid` | ticker | 持有后台渲染的进程 |
@@ -214,12 +214,12 @@ graph LR
 库和工具都是 POSIX `sh`。CI 在下面每一行上运行全部测试。
 
 | Shell | 状态 |
-|:------|:-------|
+| :------ | :------- |
 | `dash`、macOS 上的 `/bin/sh` | 支持 |
 | `bash` 3.2 和 5.x、系统自带的 `zsh` 和 Homebrew 的 `zsh` | 支持 |
 
 | 系统 | 状态 |
-|:-------|:-------|
+| :------- | :------- |
 | macOS | Apple Silicon 和 Intel 上的 Tahoe，使用系统自带的工具、Homebrew 的 GNU 工具和 Homebrew 的 uutils |
 | Linux | x86_64 和 arm64 上的 Ubuntu 26.04，使用 GNU coreutils、uutils 和 BusyBox |
 | FreeBSD、OpenBSD、NetBSD | 不在 CI 覆盖范围内 |
@@ -229,7 +229,7 @@ graph LR
 ## 开发
 
 | 命令 | 运行内容 |
-|:--------|:-------------|
+| :-------- | :------------- |
 | `make fmt` | 对每个脚本运行 shfmt `-i 2` |
 | `make lint` | shfmt、ShellCheck、mandoc、yamllint 和 actionlint，零告警 |
 | `make test` | 在系统 `sh` 下运行 bats 测试 |
@@ -259,7 +259,7 @@ graph LR
 在一个成员中发现的缺陷，要在全部成员中排查之后才算修复完成。
 
 | 成员 | 功能 |
-|---|---|
+| --- | --- |
 | [`tmux-autoreload-revamped`](https://github.com/tmux-revamped/tmux-autoreload-revamped) | 编辑并保存 tmux 配置后，它会自动重新加载，无需按键，也无需命令 |
 | [`tmux-battery-revamped`](https://github.com/tmux-revamped/tmux-battery-revamped) | 在 tmux 状态栏显示电池状态，从不阻塞状态栏渲染 |
 | [`tmux-bluetooth-revamped`](https://github.com/tmux-revamped/tmux-bluetooth-revamped) | 在 tmux 状态栏显示每个已连接的蓝牙设备及其电量，不阻塞渲染 |
