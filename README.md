@@ -138,7 +138,7 @@ revamped_cache_render load 5 read_load
 | :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`, `revamped_cache_get`, `revamped_cache_set`, `revamped_cache_age`, `revamped_cache_is_fresh`, `revamped_cache_refresh_if_stale` and `revamped_cache_set_if_stale`, with every value kept in tmux options |
 | [`lib/ticker.sh`](lib/ticker.sh) | `revamped_ticker_start`, `revamped_ticker_run` and `revamped_ticker_interval`, for one background renderer per server |
-| [`lib/publish.sh`](lib/publish.sh) | `revamped_publish_add` and `revamped_publish_commit` for batched option writes, `revamped_publish_escape` to double every `#`, and `revamped_publish_pad` and `revamped_publish_width` for fixed widths |
+| [`lib/publish.sh`](lib/publish.sh) | `revamped_publish_add` and `revamped_publish_commit` for batched option writes, `revamped_publish_escape` to double every `#`, `revamped_publish_pad` and `revamped_publish_width` for fixed widths, and `revamped_publish_breakpoints` and `revamped_publish_placeholders` for the full, medium and compact forms chosen by client width |
 | [`lib/tmux.sh`](lib/tmux.sh) | `revamped_tmux_get`, `revamped_tmux_set`, `revamped_tmux_unset`, window and pane option helpers, and pane and window sizes |
 | [`lib/platform.sh`](lib/platform.sh) | `revamped_platform_os`, `revamped_platform_arch`, `revamped_is_macos`, `revamped_is_linux`, `revamped_is_bsd` and `revamped_is_apple_silicon`, each computed once per process |
 | [`lib/notify.sh`](lib/notify.sh) | `revamped_notify_if_enabled`, a desktop notification through `osascript` or `notify-send` when the plugin's option is `1` |

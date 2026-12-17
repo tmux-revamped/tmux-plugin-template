@@ -138,7 +138,7 @@ revamped_cache_render load 5 read_load
 | :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`、`revamped_cache_get`、`revamped_cache_set`、`revamped_cache_age`、`revamped_cache_is_fresh`、`revamped_cache_refresh_if_stale`、`revamped_cache_set_if_stale`。値はすべてtmuxオプションに保持されます |
 | [`lib/ticker.sh`](lib/ticker.sh) | サーバーごとに1つのバックグラウンド描画処理のための`revamped_ticker_start`、`revamped_ticker_run`、`revamped_ticker_interval` |
-| [`lib/publish.sh`](lib/publish.sh) | まとめてオプションを書く`revamped_publish_add`と`revamped_publish_commit`、`#`をすべて二重にする`revamped_publish_escape`、固定幅のための`revamped_publish_pad`と`revamped_publish_width` |
+| [`lib/publish.sh`](lib/publish.sh) | まとめてオプションを書く`revamped_publish_add`と`revamped_publish_commit`、`#`をすべて二重にする`revamped_publish_escape`、固定幅のための`revamped_publish_pad`と`revamped_publish_width`、クライアントの幅でフル、ミディアム、コンパクトの形を選ぶ`revamped_publish_breakpoints`と`revamped_publish_placeholders` |
 | [`lib/tmux.sh`](lib/tmux.sh) | `revamped_tmux_get`、`revamped_tmux_set`、`revamped_tmux_unset`、ウィンドウとペインのオプションの補助関数、ペインとウィンドウの大きさ |
 | [`lib/platform.sh`](lib/platform.sh) | `revamped_platform_os`、`revamped_platform_arch`、`revamped_is_macos`、`revamped_is_linux`、`revamped_is_bsd`、`revamped_is_apple_silicon`。どれもプロセスごとに1回だけ計算します |
 | [`lib/notify.sh`](lib/notify.sh) | `revamped_notify_if_enabled`。プラグインのオプションが`1`のとき、`osascript`か`notify-send`でデスクトップ通知を出します |

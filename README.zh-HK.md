@@ -138,7 +138,7 @@ revamped_cache_render load 5 read_load
 | :------- | :----------------------- |
 | [`lib/cache.sh`](lib/cache.sh) | `revamped_cache_render`、`revamped_cache_get`、`revamped_cache_set`、`revamped_cache_age`、`revamped_cache_is_fresh`、`revamped_cache_refresh_if_stale` 和 `revamped_cache_set_if_stale`，所有值都存放在 tmux 選項中 |
 | [`lib/ticker.sh`](lib/ticker.sh) | `revamped_ticker_start`、`revamped_ticker_run` 和 `revamped_ticker_interval`，每個伺服器一個背景繪製器 |
-| [`lib/publish.sh`](lib/publish.sh) | 批次寫入選項的 `revamped_publish_add` 和 `revamped_publish_commit`，把每個 `#` 加倍的 `revamped_publish_escape`，以及用於固定寬度的 `revamped_publish_pad` 和 `revamped_publish_width` |
+| [`lib/publish.sh`](lib/publish.sh) | 批次寫入選項的 `revamped_publish_add` 和 `revamped_publish_commit`，把每個 `#` 加倍的 `revamped_publish_escape`，用於固定寬度的 `revamped_publish_pad` 和 `revamped_publish_width`，以及按用戶端寬度選擇完整、中等和精簡形式的 `revamped_publish_breakpoints` 和 `revamped_publish_placeholders` |
 | [`lib/tmux.sh`](lib/tmux.sh) | `revamped_tmux_get`、`revamped_tmux_set`、`revamped_tmux_unset`、視窗和窗格選項的輔助函數，以及窗格和視窗的大小 |
 | [`lib/platform.sh`](lib/platform.sh) | `revamped_platform_os`、`revamped_platform_arch`、`revamped_is_macos`、`revamped_is_linux`、`revamped_is_bsd` 和 `revamped_is_apple_silicon`，每個程序只計算一次 |
 | [`lib/notify.sh`](lib/notify.sh) | `revamped_notify_if_enabled`：插件的選項為 `1` 時，透過 `osascript` 或 `notify-send` 發出桌面通知 |
