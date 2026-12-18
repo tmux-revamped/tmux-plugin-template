@@ -220,7 +220,7 @@ graph LR
 
 | システム | 状態 |
 | :------- | :------- |
-| macOS | Apple SiliconとIntelのTahoe。付属のツール、HomebrewのGNUツール、Homebrewのuutilsで確認 |
+| macOS | Apple SiliconのTahoe。付属のツール、HomebrewのGNUツール、Homebrewのuutilsで確認 |
 | Linux | x86_64とarm64のUbuntu 26.04。GNU coreutils、uutils、BusyBoxで確認 |
 | FreeBSD、OpenBSD、NetBSD | CIの対象外 |
 
