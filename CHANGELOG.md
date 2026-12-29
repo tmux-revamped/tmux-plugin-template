@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.3.1...v1.4.0) (2026-12-29)
+
+### Bug Fixes
+
+* **ci:** keep node_modules out of coverage gate ([08becaf](https://github.com/tmux-revamped/tmux-plugin-template/commit/08becaf1c47113d9f04d9340fde0db4769d5c5d3))
+* offer no file after a fish option's value ([d469027](https://github.com/tmux-revamped/tmux-plugin-template/commit/d469027c6c178d22e18d79786cfd180af4487126))
+
+### Features
+
+* let status placeholders draw short forms ([433f610](https://github.com/tmux-revamped/tmux-plugin-template/commit/433f610ce01c1dcbfcb6b90cd50ac0e499e8d5b5))
+* pick status forms by client width ([d6414a7](https://github.com/tmux-revamped/tmux-plugin-template/commit/d6414a7fbc308a914d90fdda4ce0a05fb6f6dd6a))
+
 ## [1.3.1](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.3.0...v1.3.1) (2026-11-30)
 
 ### Bug Fixes
