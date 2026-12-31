@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.1](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.4.0...v1.4.1) (2026-12-31)
+
+### Bug Fixes
+
+* **cache:** claim the refresh lock atomically ([ab0688e](https://github.com/tmux-revamped/tmux-plugin-template/commit/ab0688e7c9ac759c39832ae63fe53ebc7b6cf4d8))
+
 ## [1.4.0](https://github.com/tmux-revamped/tmux-plugin-template/compare/v1.3.1...v1.4.0) (2026-12-29)
 
 ### Bug Fixes
